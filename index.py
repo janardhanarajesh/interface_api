@@ -28,7 +28,11 @@ def updat():
         "status": "received",
         "data": pin_data
     })
-
+@app.route("/reset", methods=["POST"])
+def reset():
+    global pin_data
+    pin_data = {}
+    return jsonify({"status": "reset successful"})
 # ESP8266 gets pin states from here
 @app.route("/getpins", methods=["GET"])
 def getpins():
