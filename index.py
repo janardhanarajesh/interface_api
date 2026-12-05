@@ -1,8 +1,8 @@
-
+from flask_cors import CORS
 from flask import Flask, jsonify, request
 
 app = Flask(__name__)
-
+CORS(app)
 # Stores the latest pin states
 pin_data = {}
 
